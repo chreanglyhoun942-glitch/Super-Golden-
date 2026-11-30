@@ -1,414 +1,189 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
 <title>Global Traffic Distributor V2</title>
-
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#090d19;color:#edf2ff;
- font-family:Arial,sans-serif;
-}
-header{
- padding:22px;background:#111a30;
- border-bottom:1px solid #293655;
-}
-h1{font-size:21px;margin:0;color:#a995ff}
-header p{color:#9aa9c5;font-size:12px}
-main{max-width:850px;margin:auto;padding:16px}
-.card{
- background:#111a2c;border:1px solid #293754;
- border-radius:14px;padding:16px;margin-bottom:16px;
-}
-h2{font-size:16px;color:#b7a6ff}
-label{display:block;margin:12px 0 6px;font-size:13px}
-input,textarea,select{
- width:100%;padding:12px;border-radius:9px;
- background:#091224;color:white;
- border:1px solid #34435f;font-size:14px;
-}
-textarea{min-height:85px;resize:vertical}
-.grid{
- display:grid;grid-template-columns:1fr 1fr;
- gap:9px;
-}
-.option{
- background:#1b2942;padding:10px;
- border-radius:8px;font-size:13px;
-}
-.option input{width:auto}
-button{
- padding:12px;border:0;border-radius:9px;
- background:#7657ec;color:white;font-weight:bold;
- cursor:pointer;
-}
-button.secondary{background:#293956}
-button.danger{background:#a53d55}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.actions button{flex:1}
-.platform{
- display:flex;align-items:center;gap:8px;
- padding:10px;background:#1a2940;
- border-radius:8px;margin-bottom:7px;
- font-size:13px;
-}
-.platform input{width:auto}
-.result{
- background:#0a1324;padding:12px;
- border-radius:9px;margin-top:10px;
- overflow-wrap:anywhere;
-}
-a{color:#b6a2ff}
-.small{font-size:12px;color:#91a1bd}
-.stat{
- background:#1b2942;padding:13px;
- border-radius:10px;
-}
-.stat strong{font-size:22px;color:#b9a4ff}
-footer{text-align:center;color:#7f8da8;padding:25px}
+:root{color-scheme:dark;--bg:#090e1c;--panel:#121b30;--panel2:#1a2741;--line:#2b3b5d;--text:#eef2ff;--muted:#9eacc8;--accent:#9275ff;--green:#52d6a0;--red:#ff7285}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#1d2450 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 system-ui,Arial,sans-serif}
+header{padding:22px 16px;border-bottom:1px solid var(--line);background:#0d1528dd;position:sticky;top:0;z-index:2;backdrop-filter:blur(12px)}
+.wrap{max-width:1050px;margin:auto;padding:18px}h1{font-size:clamp(20px,4vw,28px);margin:0;color:#c4b6ff}header p{margin:4px 0 0;color:var(--muted);font-size:13px}
+h2{font-size:17px;margin:0 0 14px;color:#c9bdff}.muted,.hint{color:var(--muted);font-size:13px}.layout{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{grid-column:span 12;background:linear-gradient(145deg,#141e34,#10182a);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 8px 28px #0002}.half{grid-column:span 6}.third{grid-column:span 4}
+label{display:block;font-size:13px;color:#d8e0f5;margin:12px 0 6px}input,textarea,select{width:100%;background:#0a1325;color:var(--text);border:1px solid #354768;border-radius:9px;padding:11px 12px;font:inherit;outline:none}input:focus,textarea:focus{border-color:var(--accent)}textarea{min-height:90px;resize:vertical}.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}.check{display:flex;align-items:center;gap:8px;padding:9px;background:var(--panel2);border:1px solid #293b5a;border-radius:9px;font-size:13px}.check input{width:auto;margin:0;accent-color:var(--accent)}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--accent);color:white;border:0;border-radius:9px;padding:10px 14px;font-weight:650;font-size:13px;text-decoration:none;cursor:pointer}button.secondary,.btn.secondary{background:#293957}button.ghost{background:transparent;border:1px solid var(--line)}button.danger{background:#803447}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#0b1427;border:1px solid var(--line);border-radius:12px;padding:13px}.stat strong{display:block;font-size:25px;color:#c5b7ff}.stat span{font-size:12px;color:var(--muted)}
+.result{border:1px solid var(--line);background:#0b1427;border-radius:11px;padding:12px;margin-top:10px;overflow-wrap:anywhere}.result h3{font-size:14px;margin:0 0 5px}.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.tag{font-size:11px;padding:3px 8px;border-radius:30px;background:#243652;color:#c6d4f2}.ok{color:var(--green)}.warn{color:#ffd27c}.history-item{padding:12px 0;border-bottom:1px solid var(--line)}.history-item:last-child{border:0}.history-item p{margin:4px 0}.smallbtn{padding:7px 10px;font-size:12px}footer{text-align:center;color:var(--muted);padding:24px;font-size:12px}
+@media(max-width:700px){.half,.third{grid-column:span 12}.wrap{padding:12px}.stats{grid-template-columns:repeat(3,1fr)}.stat strong{font-size:20px}}
 </style>
 </head>
-
 <body>
-
-<header>
-<h1>🌍 GLOBAL TRAFFIC DISTRIBUTOR</h1>
-<p>V2 • International Content Distribution System</p>
-</header>
-
-<main>
-
-<div class="grid">
- <div class="stat">
-  <strong id="campaignCount">0</strong>
-  <p class="small">Campaigns Saved</p>
+<header><div class="wrap" style="padding:0 8px"><h1>🌍 Global Traffic Distributor</h1><p>V2 · Campaign builder · Social sharing · UTM tracking · Schedule planner</p></div></header>
+<main class="wrap">
+<div class="layout">
+<section class="card">
+ <div class="row"><h2>Dashboard</h2><span class="tag">FREE-FIRST · NO PAID API</span></div>
+ <div class="stats">
+  <div class="stat"><strong id="campaignTotal">0</strong><span>Saved campaigns</span></div>
+  <div class="stat"><strong id="shareTotal">0</strong><span>Share links prepared</span></div>
+  <div class="stat"><strong id="scheduledTotal">0</strong><span>Planned posts</span></div>
  </div>
- <div class="stat">
-  <strong id="shareCount">0</strong>
-  <p class="small">Share Links Created</p>
- </div>
+ <p class="hint">This app prepares share links and keeps a local campaign planner. It does not promise visitors or automatically publish posts.</p>
+</section>
+
+<section class="card half">
+<h2>01 · Website & article</h2>
+<label for="website">Website homepage</label><input id="website" type="url" value="https://smarttech.theblendhub.com/" placeholder="https://example.com">
+<label for="article">Article URL</label><input id="article" type="url" placeholder="https://smarttech.theblendhub.com/your-article">
+<label for="brand">Website / brand name</label><input id="brand" value="SmartTech The Blend Hub">
+<label for="title">Article title</label><input id="title" placeholder="A clear, useful article headline">
+<label for="description">Short description</label><textarea id="description" placeholder="Explain what readers will learn. Avoid misleading claims."></textarea>
+<label for="hashtags">Hashtags (optional)</label><input id="hashtags" placeholder="#Technology #AI">
+</section>
+
+<section class="card half">
+<h2>02 · Target countries</h2>
+<p class="hint">These are campaign audience preferences, not geographic delivery controls.</p>
+<div class="checks" id="countries"></div>
+<label for="language">Post language</label>
+<select id="language"><option>English</option><option>French</option><option>Japanese</option><option>German</option></select>
+<label for="schedule">Planned publishing time</label><input id="schedule" type="datetime-local">
+<p class="hint">The schedule is a reminder/planning record. Browser-only code cannot run a background publisher while the app is closed.</p>
+</section>
+
+<section class="card">
+<h2>03 · Social channels</h2>
+<p class="hint">Choose channels to prepare. Each platform may require you to sign in and confirm the post.</p>
+<div class="checks" id="channels"></div>
+</section>
+
+<section class="card">
+<h2>04 · Tracking (UTM)</h2>
+<div class="layout">
+ <div class="half"><label for="utmCampaign">Campaign name</label><input id="utmCampaign" value="global-distribution-v2"></div>
+ <div class="half"><label for="utmContent">Content label</label><input id="utmContent" placeholder="article-title or post-1"></div>
 </div>
-
-<section class="card">
-<h2>01. Website Settings</h2>
-
-<label>Website Homepage URL</label>
-<input id="website" type="url"
-placeholder="https://yourwebsite.com">
-
-<label>Article URL</label>
-<input id="article" type="url"
-placeholder="https://yourwebsite.com/article">
-
-<label>Website Name</label>
-<input id="brand" placeholder="Your Website Name">
-
+<p class="hint">UTM parameters help analytics tools identify campaign sources. They do not create traffic by themselves.</p>
 </section>
 
 <section class="card">
-<h2>02. Target Countries</h2>
-
-<div class="grid" id="countries">
-</div>
-
-<p class="small">
-Countries are campaign targeting preferences.
-Organic sharing does not guarantee visitors from these countries.
-</p>
+<h2>05 · Generate campaign</h2>
+<div class="actions"><button id="generateBtn">Generate share links</button><button class="secondary" id="copyBtn">Copy post text</button><button class="secondary" id="saveBtn">Save campaign</button></div>
+<div id="output" aria-live="polite"></div>
 </section>
 
-<section class="card">
-<h2>03. Social Media Distribution</h2>
-
-<div id="platforms"></div>
-
-<p class="small">
-Select the platforms you want to prepare sharing links for.
-</p>
+<section class="card half">
+<h2>06 · RSS feed notes</h2>
+<label for="rss">RSS feed URL (optional)</label><input id="rss" type="url" placeholder="https://example.com/feed/">
+<p class="hint">RSS importing needs a server-side fetch/proxy because many publishers block browser cross-origin requests. This V2 stores the feed URL as a source note; it does not claim to fetch or publish RSS items yet.</p>
+<button class="secondary" id="rssSave">Save RSS source note</button>
+<div id="rssStatus" class="hint"></div>
 </section>
 
-<section class="card">
-<h2>04. Create Campaign</h2>
-
-<label>Article Title</label>
-<input id="title" placeholder="Enter article title">
-
-<label>Article Description</label>
-<textarea id="description"
-placeholder="Write your article description"></textarea>
-
-<label>Hashtags</label>
-<input id="hashtags"
-placeholder="#Technology #AI #Innovation">
-
-<div class="actions" style="margin-top:15px">
-<button onclick="generate()">Generate Campaign</button>
-<button class="secondary" onclick="saveCampaign()">
-Save Campaign
-</button>
-</div>
-
-<div id="results"></div>
-</section>
-
-<section class="card">
-<h2>05. Campaign History</h2>
-<div id="history"></div>
-<button class="danger" onclick="clearHistory()">
-Clear History
-</button>
-</section>
-
-<section class="card">
-<h2>06. Google SEO Checklist</h2>
-<div id="seo">
-<label><input type="checkbox"> Article has a unique title</label>
-<label><input type="checkbox"> Meta description is available</label>
-<label><input type="checkbox"> Article has useful content</label>
-<label><input type="checkbox"> Mobile friendly</label>
-<label><input type="checkbox"> Sitemap is available</label>
-<label><input type="checkbox"> Website connected to Search Console</label>
+<section class="card half">
+<h2>07 · SEO checklist</h2>
+<div id="seoChecks">
+<label class="check"><input type="checkbox"> Unique, descriptive page title</label>
+<label class="check"><input type="checkbox"> Helpful original article content</label>
+<label class="check"><input type="checkbox"> Clear meta description</label>
+<label class="check"><input type="checkbox"> Mobile-friendly page</label>
+<label class="check"><input type="checkbox"> Sitemap submitted in Search Console</label>
+<label class="check"><input type="checkbox"> Internal links to related articles</label>
+<label class="check"><input type="checkbox"> Images have useful alt text</label>
 </div>
 </section>
 
+<section class="card">
+<div class="row"><h2>08 · Campaign history</h2><button class="danger smallbtn" id="clearBtn">Clear history</button></div>
+<div id="history" class="muted">No saved campaigns yet.</div>
+</section>
+</div>
 </main>
-
-<footer>
-GLOBAL TRAFFIC DISTRIBUTOR V2<br>
-Free Share Tools • No Paid API Required
-</footer>
-
+<footer>Global Traffic Distributor V2 · Data stays in this browser on this device.</footer>
 <script>
-const countryList = [
- ["USA","🇺🇸"],
- ["United Kingdom","🇬🇧"],
- ["Australia","🇦🇺"],
- ["Canada","🇨🇦"],
- ["France","🇫🇷"],
- ["Japan","🇯🇵"],
- ["Germany","🇩🇪"]
+const countryData=[["USA","🇺🇸"],["United Kingdom","🇬🇧"],["Australia","🇦🇺"],["Canada","🇨🇦"],["France","🇫🇷"],["Japan","🇯🇵"],["Germany","🇩🇪"]];
+const channelData=[
+ ["Facebook","facebook"],["Pinterest","pinterest"],["Reddit","reddit"],["LinkedIn","linkedin"],["X","x"],["Telegram","telegram"],["WhatsApp","whatsapp"],["Tumblr","tumblr"],["Threads","threads"],["Instagram","instagram"]
 ];
-
-const socialList = [
- ["Facebook","facebook"],
- ["Pinterest","pinterest"],
- ["Reddit","reddit"],
- ["LinkedIn","linkedin"],
- ["X","x"],
- ["Telegram","telegram"],
- ["WhatsApp","whatsapp"],
- ["Tumblr","tumblr"],
- ["Threads","threads"],
- ["Instagram","instagram"]
-];
-
-const countryBox = document.getElementById("countries");
-const platformBox = document.getElementById("platforms");
-
-countryList.forEach(([name,flag])=>{
- countryBox.innerHTML += `
- <label class="option">
- <input type="checkbox" class="country"
- value="${name}" checked>
- ${flag} ${name}
- </label>`;
-});
-
-socialList.forEach(([name,id])=>{
- platformBox.innerHTML += `
- <label class="platform">
- <input type="checkbox" class="social"
- value="${id}" checked>
- ${name}
- </label>`;
-});
-
-let currentLinks = [];
-let saved = JSON.parse(
- localStorage.getItem("gtd_campaigns") || "[]"
-);
-
+const $=id=>document.getElementById(id);
+const safeRead=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key)||JSON.stringify(fallback))}catch{return fallback}};
+let historyData=safeRead("gtd_v2_campaigns",[]), links=[];
+function renderChecks(){
+ $("countries").innerHTML=countryData.map(([n,f])=>`<label class="check"><input type="checkbox" class="country" value="${n}" checked>${f} ${n}</label>`).join("");
+ $("channels").innerHTML=channelData.map(([n,id])=>`<label class="check"><input type="checkbox" class="channel" value="${id}" checked>${n}</label>`).join("");
+}
+function validUrl(v){try{let u=new URL(v);return ["https:","http:"].includes(u.protocol)}catch{return false}}
 function getData(){
- return {
- website:document.getElementById("website").value.trim(),
- article:document.getElementById("article").value.trim(),
- brand:document.getElementById("brand").value.trim(),
- title:document.getElementById("title").value.trim(),
- description:document.getElementById("description").value.trim(),
- hashtags:document.getElementById("hashtags").value.trim(),
- countries:[...document.querySelectorAll(".country:checked")]
- .map(x=>x.value),
- platforms:[...document.querySelectorAll(".social:checked")]
- .map(x=>x.value)
- };
+ return {website:$("website").value.trim(),article:$("article").value.trim(),brand:$("brand").value.trim(),title:$("title").value.trim(),description:$("description").value.trim(),hashtags:$("hashtags").value.trim(),countries:[...document.querySelectorAll(".country:checked")].map(x=>x.value),channels:[...document.querySelectorAll(".channel:checked")].map(x=>x.value),language:$("language").value,schedule:$("schedule").value,utmCampaign:$("utmCampaign").value.trim(),utmContent:$("utmContent").value.trim(),rss:$("rss").value.trim()};
 }
-
-function validURL(value){
- try{
- const u=new URL(value);
- return u.protocol==="https:" || u.protocol==="http:";
- }catch(e){return false}
+function trackedUrl(d,source){
+ const u=new URL(d.article);
+ u.searchParams.set("utm_source",source);
+ u.searchParams.set("utm_medium","social");
+ u.searchParams.set("utm_campaign",d.utmCampaign||"global-distribution-v2");
+ if(d.utmContent)u.searchParams.set("utm_content",d.utmContent);
+ return u.toString();
 }
-
-function makeLinks(d){
- const url=d.article;
- const text=d.title+" "+d.description+" "+d.hashtags;
- const eURL=encodeURIComponent(url);
- const eText=encodeURIComponent(text);
- const eTitle=encodeURIComponent(d.title);
-
- const map={
- facebook:"https://www.facebook.com/sharer/sharer.php?u="+eURL,
- pinterest:"https://www.pinterest.com/pin/create/button/?url="+eURL+"&description="+eText,
- reddit:"https://www.reddit.com/submit?url="+eURL+"&title="+eTitle,
- linkedin:"https://www.linkedin.com/sharing/share-offsite/?url="+eURL,
- x:"https://twitter.com/intent/tweet?url="+eURL+"&text="+eText,
- telegram:"https://t.me/share/url?url="+eURL+"&text="+eText,
- whatsapp:"https://api.whatsapp.com/send?text="+eText+"%20"+eURL,
- tumblr:"https://www.tumblr.com/widgets/share/tool?canonicalUrl="+eURL,
- threads:"https://www.threads.net/",
- instagram:"https://www.instagram.com/"
- };
-
- return d.platforms.map(p=>({
- name:socialList.find(x=>x[1]===p)[0],
- id:p,
- url:map[p],
- direct:["threads","instagram"].includes(p)
- }));
+function buildLinks(d){
+ const text=[d.title,d.description,d.hashtags].filter(Boolean).join("\n\n");
+ return d.channels.map(id=>{
+  const url=trackedUrl(d,id), e=encodeURIComponent(url), t=encodeURIComponent(text), title=encodeURIComponent(d.title);
+  const map={
+   facebook:"https://www.facebook.com/sharer/sharer.php?u="+e,
+   pinterest:"https://www.pinterest.com/pin/create/button/?url="+e+"&description="+t,
+   reddit:"https://www.reddit.com/submit?url="+e+"&title="+title,
+   linkedin:"https://www.linkedin.com/sharing/share-offsite/?url="+e,
+   x:"https://twitter.com/intent/tweet?url="+e+"&text="+t,
+   telegram:"https://t.me/share/url?url="+e+"&text="+t,
+   whatsapp:"https://api.whatsapp.com/send?text="+t+"%20"+e,
+   tumblr:"https://www.tumblr.com/widgets/share/tool?canonicalUrl="+e,
+   threads:"https://www.threads.net/",
+   instagram:"https://www.instagram.com/"
+  };
+  return {id,name:channelData.find(x=>x[1]===id)[0],url:map[id],tracked:url,manual:["threads","instagram"].includes(id)};
+ });
 }
-
 function generate(){
  const d=getData();
-
- if(!validURL(d.article)){
- alert("Please enter a valid Article URL.");
- return;
- }
-
- if(!d.title){
- alert("Please enter an article title.");
- return;
- }
-
- if(!d.platforms.length){
- alert("Select at least one platform.");
- return;
- }
-
- currentLinks=makeLinks(d);
-
- document.getElementById("results").innerHTML=
- `<div class="result">
- <h3>Campaign Ready ✓</h3>
- <p><b>Countries:</b> ${d.countries.join(", ") || "None selected"}</p>
- <p><b>Platforms:</b> ${currentLinks.length}</p>
- <button onclick="copyPost()">Copy Post Text</button>
- </div>`+
- currentLinks.map((x,i)=>`
- <div class="result">
- <b>${x.name}</b>
- <p class="small">
- ${x.direct ? "Open platform manually and paste your copied content." :
- "Share link prepared."}
- </p>
- <button onclick="openShare(${i})">
- ${x.direct ? "Open Platform" : "Open Share"}
- </button>
- </div>`).join("");
-
- document.getElementById("shareCount").textContent=
- currentLinks.length;
+ if(!validUrl(d.website)){alert("Please enter a valid homepage URL.");return}
+ if(!validUrl(d.article)){alert("Please enter a valid article URL.");return}
+ if(!d.title){alert("Please enter an article title.");return}
+ if(!d.channels.length){alert("Select at least one social channel.");return}
+ links=buildLinks(d);
+ const txt=[d.title,d.description,d.article,d.hashtags].filter(Boolean).join("\n\n");
+ $("output").innerHTML=`<div class="result"><div class="row"><h3 class="ok">Campaign ready</h3><span class="tag">${links.length} channels</span></div><p class="hint">Target preferences: ${d.countries.join(", ")||"None selected"}</p><p class="hint">Tracking tags have been added to each channel URL.</p><button class="secondary smallbtn" id="copyGenerated">Copy post text</button></div>`+
+ links.map((x,i)=>`<div class="result"><div class="row"><h3>${x.name}</h3><span class="tag">${x.manual?"Manual share":"Share link"}</span></div><p class="hint">${x.manual?"Open the app, create a post, and paste your copied text and tracked URL.":"Review the prepared share screen, then confirm posting."}</p><p class="hint">Tracked URL: ${escapeHtml(x.tracked)}</p><a class="btn smallbtn" href="${x.url}" target="_blank" rel="noopener noreferrer">Open ${x.name}</a></div>`).join("");
+ $("copyGenerated").addEventListener("click",()=>copyText(txt));
+ $("shareTotal").textContent=links.length;
 }
-
-function copyPost(){
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function copyText(s){try{await navigator.clipboard.writeText(s);alert("Copied to clipboard.")}catch{prompt("Copy this text:",s)}}
+function save(){
  const d=getData();
- const text=d.title+"\n\n"+d.description+
- "\n\n"+d.article+"\n\n"+d.hashtags;
- if(navigator.clipboard){
- navigator.clipboard.writeText(text)
- .then(()=>alert("Post copied!"))
- .catch(()=>alert("Copy unavailable. Please copy manually."));
- }else{
- alert(text);
- }
+ if(!validUrl(d.article)||!d.title){alert("Enter a valid article URL and title first.");return}
+ const entry={...d,id:Date.now(),created:new Date().toISOString()};
+ historyData.unshift(entry);
+ localStorage.setItem("gtd_v2_campaigns",JSON.stringify(historyData));
+ renderHistory();alert("Campaign saved on this device.");
 }
-
-function openShare(i){
- const item=currentLinks[i];
- if(item.url) window.open(item.url,"_blank");
-}
-
-function saveCampaign(){
- const d=getData();
-
- if(!validURL(d.article) || !d.title){
- alert("Generate a valid campaign first.");
- return;
- }
-
- saved.unshift({
- ...d,
- date:new Date().toLocaleString()
- });
-
- localStorage.setItem("gtd_campaigns",
- JSON.stringify(saved));
-
- renderHistory();
- alert("Campaign saved!");
-}
-
-function renderHistory(){
- document.getElementById("campaignCount").textContent=
- saved.length;
-
- document.getElementById("history").innerHTML=
- saved.length ? saved.map((x,i)=>`
- <div class="result">
- <b>${x.title}</b>
- <p class="small">${x.date}</p>
- <p class="small">${x.article}</p>
- <button class="secondary"
- onclick="loadCampaign(${i})">Load</button>
- </div>`).join("") :
- '<p class="small">No campaigns yet.</p>';
-}
-
-function loadCampaign(i){
- const d=saved[i];
- document.getElementById("website").value=d.website;
- document.getElementById("article").value=d.article;
- document.getElementById("brand").value=d.brand;
- document.getElementById("title").value=d.title;
- document.getElementById("description").value=d.description;
- document.getElementById("hashtags").value=d.hashtags;
-
- document.querySelectorAll(".country").forEach(x=>{
- x.checked=d.countries.includes(x.value);
- });
-
- document.querySelectorAll(".social").forEach(x=>{
- x.checked=d.platforms.includes(x.value);
- });
-
- generate();
+function loadEntry(id){
+ const d=historyData.find(x=>x.id===id);if(!d)return;
+ ["website","article","brand","title","description","hashtags","language","schedule","utmCampaign","utmContent","rss"].forEach(k=>$(k).value=d[k]||"");
+ document.querySelectorAll(".country").forEach(x=>x.checked=d.countries.includes(x.value));
+ document.querySelectorAll(".channel").forEach(x=>x.checked=d.channels.includes(x.value));
  window.scrollTo({top:0,behavior:"smooth"});
 }
-
-function clearHistory(){
- if(confirm("Delete all campaign history?")){
- saved=[];
- localStorage.removeItem("gtd_campaigns");
- renderHistory();
- }
+function renderHistory(){
+ $("campaignTotal").textContent=historyData.length;
+ $("scheduledTotal").textContent=historyData.filter(x=>x.schedule).length;
+ $("history").innerHTML=historyData.length?historyData.map(x=>`<div class="history-item"><div class="row"><strong>${escapeHtml(x.title)}</strong><span class="tag">${x.schedule?escapeHtml(x.schedule):"No schedule"}</span></div><p class="hint">${escapeHtml(x.article)}</p><button class="secondary smallbtn" onclick="loadEntry(${x.id})">Load campaign</button></div>`).join(""):"No saved campaigns yet.";
 }
-
-renderHistory();
+$("generateBtn").addEventListener("click",generate);
+$("copyBtn").addEventListener("click",()=>{const d=getData();copyText([d.title,d.description,d.article,d.hashtags].filter(Boolean).join("\n\n"))});
+$("saveBtn").addEventListener("click",save);
+$("clearBtn").addEventListener("click",()=>{if(confirm("Delete all saved campaigns from this browser?")){historyData=[];localStorage.removeItem("gtd_v2_campaigns");renderHistory()}});
+$("rssSave").addEventListener("click",()=>{const v=$("rss").value.trim();if(v&&!validUrl(v)){alert("Enter a valid RSS feed URL.");return}localStorage.setItem("gtd_v2_rss",v);$("rssStatus").textContent=v?"RSS source URL saved locally. Feed fetching is not enabled in this browser-only version.":"RSS source cleared."});
+$("shareTotal").textContent="0";
+renderChecks();renderHistory();
 </script>
-
-</body>
-</html>
+</body></html>
