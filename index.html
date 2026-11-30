@@ -3,247 +3,203 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Global Traffic Distribution Hub</title>
+  <title>1-Click Auto Social Broadcaster</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --accent: #38bdf8;
+      --bg: #0b0f19;
+      --card: #131b2e;
+      --input: #1e293b;
+      --primary: #10b981;
       --text: #f8fafc;
       --muted: #94a3b8;
       --border: #334155;
     }
+    * { box-sizing: border-box; }
     body {
       font-family: system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
       margin: 0;
       padding: 16px;
-      line-height: 1.5;
     }
-    .container {
-      max-width: 720px;
+    .box {
+      max-width: 580px;
       margin: 0 auto;
-    }
-    .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 20px;
-      margin-bottom: 16px;
     }
     h1 {
-      font-size: 1.35rem;
-      margin: 0 0 8px;
-      color: var(--accent);
+      font-size: 1.25rem;
+      margin: 0 0 6px;
+      color: #34d399;
     }
-    p.sub {
+    p.desc {
+      font-size: 0.85rem;
       color: var(--muted);
-      font-size: 0.9rem;
-      margin: 0 0 16px;
+      margin: 0 0 18px;
     }
     label {
       display: block;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       color: #cbd5e1;
     }
-    input, textarea, select {
+    input, select {
       width: 100%;
-      box-sizing: border-box;
-      background: #0f172a;
+      background: var(--input);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 10px 12px;
+      padding: 11px;
       border-radius: 8px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       margin-bottom: 14px;
     }
-    input:focus, textarea:focus {
+    input:focus {
       outline: none;
-      border-color: var(--accent);
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 10px;
-      margin-top: 10px;
+      border-color: var(--primary);
     }
     button {
-      background: #2563eb;
-      color: white;
+      width: 100%;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
       border: none;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .status {
+      margin-top: 14px;
       padding: 12px;
       border-radius: 8px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: opacity 0.2s;
-      font-size: 0.9rem;
-    }
-    button:hover { opacity: 0.9; }
-    .btn-pin { background: #e60023; }
-    .btn-reddit { background: #ff4500; }
-    .btn-x { background: #000000; border: 1px solid #475569; }
-    .btn-flip { background: #f52828; }
-    .btn-mix { background: #ff8226; }
-    .btn-copy { background: #10b981; width: 100%; margin-top: 8px; }
-    .history-item {
-      border-top: 1px solid var(--border);
-      padding: 10px 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
       font-size: 0.85rem;
+      display: none;
+      background: #0f172a;
+      border: 1px solid var(--border);
     }
-    .history-item a {
-      color: var(--accent);
-      text-decoration: none;
-      word-break: break-all;
+    .channels {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .tag {
+      background: rgba(52, 211, 153, 0.12);
+      color: #34d399;
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 0.75rem;
+      font-weight: 600;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="card">
-      <h1>Global Traffic Distribution Hub</h1>
-      <p class="sub">Generate tracked links and syndicate your web pages directly to Tier-1 international platforms.</p>
+  <div class="box">
+    <h1>1-Click Auto Social Broadcaster</h1>
+    <p class="desc">Enter your link & title once. The tool automatically posts to all connected US/UK/EU accounts in the background.</p>
 
-      <label for="url">Target Web Page URL</label>
-      <input type="url" id="url" placeholder="https://smarttech.theblendhub.com/your-article" required />
-
-      <label for="title">Catchy English Title (US/UK Audience)</label>
-      <input type="text" id="title" placeholder="e.g., 7 Hidden iPhone Settings Draining Your Battery" />
-
-      <label for="image">Featured Image URL (Important for Pinterest & Flipboard)</label>
-      <input type="url" id="image" placeholder="https://example.com/thumbnail.jpg" />
-
-      <label for="tags">Hashtags (Comma separated)</label>
-      <input type="text" id="tags" value="TechTips, Cybersecurity, SmartTech, Productivity" />
-
-      <label for="campaign">UTM Campaign Name</label>
-      <input type="text" id="campaign" value="tier1_social_push" />
-
-      <button class="btn-copy" onclick="saveAndCopy()">Generate Tracked Link & Save to Queue</button>
+    <div class="channels">
+      <span class="tag">X (Twitter)</span>
+      <span class="tag">Facebook Page</span>
+      <span class="tag">Reddit</span>
+      <span class="tag">Pinterest</span>
+      <span class="tag">LinkedIn</span>
+      <span class="tag">Telegram</span>
     </div>
 
-    <div class="card">
-      <label>Distribute to International Traffic Channels (1-Click)</label>
-      <div class="grid">
-        <button class="btn-pin" onclick="shareTo('pinterest')">Pinterest (US/UK)</button>
-        <button class="btn-reddit" onclick="shareTo('reddit')">Reddit Communities</button>
-        <button class="btn-x" onclick="shareTo('x')">X / Twitter</button>
-        <button class="btn-flip" onclick="shareTo('flipboard')">Flipboard</button>
-        <button class="btn-mix" onclick="shareTo('mix')">Mix.com</button>
-        <button onclick="pingSearchEngines()">Ping Indexers</button>
-      </div>
-    </div>
+    <label for="webhook">Make.com / IFTTT Webhook URL (Saved automatically)</label>
+    <input type="url" id="webhook" placeholder="https://hook.us1.make.com/xxxxxxxxxxxx" />
 
-    <div class="card">
-      <label>Saved Links Queue (Local Storage)</label>
-      <div id="historyList"></div>
-    </div>
+    <label for="url">Article URL (លីងអត្ថបទ)</label>
+    <input type="url" id="url" placeholder="https://smarttech.theblendhub.com/your-post" required />
+
+    <label for="title">Catchy English Title (ចំណងជើង)</label>
+    <input type="text" id="title" placeholder="e.g., 7 Hidden iPhone Settings Draining Your Battery" required />
+
+    <label for="image">Thumbnail Image URL (Optional - for Pinterest)</label>
+    <input type="url" id="image" placeholder="https://smarttech.theblendhub.com/thumb.jpg" />
+
+    <label for="tags">Hashtags</label>
+    <input type="text" id="tags" value="#TechTips #CyberSecurity #SmartTech #AITools" />
+
+    <button id="sendBtn" onclick="broadcastAll()">Auto-Publish to All Networks (1-Click)</button>
+
+    <div id="statusBox" class="status"></div>
   </div>
 
   <script>
-    function buildTrackedUrl(source) {
-      const rawUrl = document.getElementById('url').value.trim();
-      if (!rawUrl) {
-        alert('Please enter your web page URL first.');
-        return null;
-      }
-      try {
-        const u = new URL(rawUrl);
-        u.searchParams.set('utm_source', source);
-        u.searchParams.set('utm_medium', 'social');
-        u.searchParams.set('utm_campaign', document.getElementById('campaign').value.trim() || 'global_push');
-        return u.toString();
-      } catch (e) {
-        alert('Invalid URL format. Include https://');
-        return null;
-      }
-    }
+    // Load saved webhook URL
+    const webhookInput = document.getElementById('webhook');
+    webhookInput.value = localStorage.getItem('saved_webhook_url') || '';
+    webhookInput.addEventListener('change', () => {
+      localStorage.setItem('saved_webhook_url', webhookInput.value.trim());
+    });
 
-    function shareTo(platform) {
-      const trackedUrl = buildTrackedUrl(platform);
-      if (!trackedUrl) return;
+    async function broadcastAll() {
+      const webhook = webhookInput.value.trim();
+      const url = document.getElementById('url').value.trim();
+      const title = document.getElementById('title').value.trim();
+      const image = document.getElementById('image').value.trim();
+      const tags = document.getElementById('tags').value.trim();
+      const btn = document.getElementById('sendBtn');
+      const statusBox = document.getElementById('statusBox');
 
-      const title = encodeURIComponent(document.getElementById('title').value.trim());
-      const img = encodeURIComponent(document.getElementById('image').value.trim());
-      const tagsRaw = document.getElementById('tags').value.split(',').map(t => t.trim().replace(/^#/, '')).filter(Boolean);
-      const hashTags = encodeURIComponent(tagsRaw.map(t => '#' + t).join(' '));
-      const encodedUrl = encodeURIComponent(trackedUrl);
-
-      let shareEndpoint = '';
-      switch (platform) {
-        case 'pinterest':
-          shareEndpoint = `https://pinterest.com/pin/create/button/?url=${encodedUrl}&media=${img}&description=${title}%20${hashTags}`;
-          break;
-        case 'reddit':
-          shareEndpoint = `https://www.reddit.com/submit?url=${encodedUrl}&title=${title}`;
-          break;
-        case 'x':
-          shareEndpoint = `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${title}%20${hashTags}`;
-          break;
-        case 'flipboard':
-          shareEndpoint = `https://share.flipboard.com/bookmarklet/popout?v=2&title=${title}&url=${encodedUrl}`;
-          break;
-        case 'mix':
-          shareEndpoint = `https://mix.com/add?url=${encodedUrl}`;
-          break;
-      }
-      window.open(shareEndpoint, '_blank', 'noopener,noreferrer');
-    }
-
-    function pingSearchEngines() {
-      const rawUrl = document.getElementById('url').value.trim();
-      if (!rawUrl) return alert('Enter a URL first.');
-      const encoded = encodeURIComponent(rawUrl);
-      // Opens Google Rich Results / Inspection & Ping services
-      window.open(`https://www.google.com/ping?sitemap=${encoded}`, '_blank');
-      alert('Ping request sent! For faster international indexing, ensure your RSS feed is connected to Google Search Console and Bing Webmaster Tools.');
-    }
-
-    function saveAndCopy() {
-      const tracked = buildTrackedUrl('direct_hub');
-      if (!tracked) return;
-      const title = document.getElementById('title').value.trim() || tracked;
-
-      navigator.clipboard.writeText(tracked);
-      const list = JSON.parse(localStorage.getItem('traffic_links') || '[]');
-      list.unshift({ title, url: tracked, date: new Date().toLocaleDateString() });
-      localStorage.setItem('traffic_links', JSON.stringify(list.slice(0, 20)));
-      renderHistory();
-      alert('Tracked URL copied to clipboard and saved!');
-    }
-
-    function renderHistory() {
-      const container = document.getElementById('historyList');
-      const list = JSON.parse(localStorage.getItem('traffic_links') || '[]');
-      if (!list.length) {
-        container.innerHTML = '<p class="sub">No links saved yet.</p>';
+      if (!webhook) {
+        alert('សូមបញ្ចូល Webhook URL ពី Make.com ឬ IFTTT ជាមុនសិន!');
         return;
       }
-      container.innerHTML = list.map((item, idx) => `
-        <div class="history-item">
-          <div>
-            <strong>${item.title}</strong><br/>
-            <a href="${item.url}" target="_blank">${item.url}</a>
-          </div>
-          <button style="background:#dc2626;padding:6px 10px;" onclick="removeItem(${idx})">Del</button>
-        </div>
-      `).join('');
-    }
+      if (!url || !title) {
+        alert('សូមបញ្ចូលលីងអត្ថបទ និងចំណងជើង!');
+        return;
+      }
 
-    function removeItem(index) {
-      const list = JSON.parse(localStorage.getItem('traffic_links') || '[]');
-      list.splice(index, 1);
-      localStorage.setItem('traffic_links', JSON.stringify(list));
-      renderHistory();
-    }
+      btn.disabled = true;
+      btn.innerText = 'Broadcasting to US/UK/EU Networks...';
+      statusBox.style.display = 'block';
+      statusBox.style.color = '#93c5fd';
+      statusBox.innerHTML = 'Sending data to automation pipeline...';
 
-    renderHistory();
+      const payload = {
+        title: title,
+        url: url,
+        image: image,
+        tags: tags,
+        full_post: `${title}\n\nRead more: ${url}\n\n${tags}`,
+        timestamp: new Date().toISOString()
+      };
+
+      try {
+        const res = await fetch(webhook, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (res.ok) {
+          statusBox.style.color = '#34d399';
+          statusBox.innerHTML = `<strong>Success!</strong> Your article has been automatically dispatched to all connected social media networks.`;
+          document.getElementById('url').value = '';
+          document.getElementById('title').value = '';
+        } else {
+          throw new Error('Server returned ' + res.status);
+        }
+      } catch (err) {
+        statusBox.style.color = '#f87171';
+        statusBox.innerHTML = `<strong>Error:</strong> Could not reach Webhook (${err.message}). Check your Webhook URL.`;
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'Auto-Publish to All Networks (1-Click)';
+      }
+    }
   </script>
 </body>
 </html>
