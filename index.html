@@ -1,146 +1,127 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>1-Click Auto Social Broadcaster</title>
-  <style>
-    :root {
-      --bg: #0b0f19;
-      --card: #131b2e;
-      --input: #1e293b;
-      --primary: #10b981;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: #334155;
-    }
-    * { box-sizing: border-box; }
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      margin: 0;
-      padding: 16px;
-    }
-    .box {
-      max-width: 540px;
-      margin: 0 auto;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
-    }
-    h1 { font-size: 1.3rem; margin: 0 0 6px; color: #34d399; }
-    p.desc { font-size: 0.85rem; color: var(--muted); margin: 0 0 18px; }
-    label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: #cbd5e1;
-    }
-    input {
-      width: 100%;
-      background: var(--input);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 12px;
-      border-radius: 9px;
-      font-size: 0.95rem;
-      margin-bottom: 16px;
-    }
-    input:focus { outline: none; border-color: var(--primary); }
-    button {
-      width: 100%;
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: #fff;
-      border: none;
-      padding: 15px;
-      border-radius: 10px;
-      font-size: 1.05rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    button:disabled { opacity: 0.6; }
-    .status {
-      margin-top: 16px;
-      padding: 12px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      display: none;
-      background: #0f172a;
-      border: 1px solid var(--border);
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111027">
+<title>Global Traffic Distributor</title>
+<style>
+:root{--bg:#0d0b1b;--panel:#17142b;--panel2:#211c3b;--line:#393158;--text:#f5f2ff;--muted:#aaa3c5;--purple:#9b7bff;--cyan:#65d9e8;--green:#62d6a2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#29204d 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 system-ui,Arial,sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.brand{display:flex;gap:12px;align-items:center}.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#9b7bff,#55d5e5);display:grid;place-items:center;font-size:23px;color:#100d20;font-weight:900}
+h1{font-size:clamp(22px,4vw,30px);margin:0}.sub{color:var(--muted);margin:3px 0 0}.status{border:1px solid #365d54;color:#8be2bd;background:#142a28;padding:7px 11px;border-radius:99px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:linear-gradient(180deg,#1b1732,#151226);border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0}.span8{grid-column:span 8}.span4{grid-column:span 4}.span12{grid-column:span 12}
+h2{font-size:17px;margin:0 0 14px}.hint{color:var(--muted);font-size:13px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}label{font-size:13px;color:#d7d0ef}input,select{width:100%;background:#100e20;border:1px solid #494064;color:var(--text);padding:12px;border-radius:10px;font:inherit;min-width:0}input:focus,select:focus{outline:2px solid var(--purple);border-color:transparent}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.check{display:flex;gap:8px;align-items:center;background:#100e20;border:1px solid #38304f;padding:9px;border-radius:10px;font-size:13px}.check input{width:auto;accent-color:var(--purple)}
+.btn{border:0;border-radius:10px;padding:11px 15px;font-weight:700;cursor:pointer;background:var(--purple);color:#100d20}.btn.secondary{background:#30294a;color:var(--text);border:1px solid #51466e}.btn.small{padding:8px 11px;font-size:12px}.actions{display:flex;gap:9px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{padding:14px;border-radius:13px;background:#100e20;border:1px solid #38304f}.stat b{font-size:24px;display:block}.stat span{font-size:12px;color:var(--muted)}
+.links{display:grid;gap:10px}.linkrow{background:#100e20;border:1px solid #38304f;padding:12px;border-radius:12px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}.linkrow strong{display:block}.linkrow code{display:block;overflow-wrap:anywhere;color:#bdb1ed;font-size:11px;margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #39314f}th{color:#c7bee4;font-weight:600}
+.notice{border:1px solid #66502b;background:#2a2114;color:#f0d8a5;border-radius:12px;padding:12px;font-size:13px;margin-top:12px}
+.good{color:var(--green)}.muted{color:var(--muted)}.bar{height:8px;background:#30294a;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--cyan));width:0}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:22px}
+@media(max-width:760px){.span8,.span4{grid-column:span 12}.wrap{padding:14px}.stats{grid-template-columns:1fr 1fr}.checks{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.stats{grid-template-columns:1fr}.linkrow{grid-template-columns:1fr}.linkrow .btn{width:100%}}
+</style>
 </head>
 <body>
-  <div class="box">
-    <h1>Auto Traffic Broadcaster</h1>
-    <p class="desc">ដាក់លីង និងចំណងជើង រួចចុច ១ ឃ្លីក វានឹងផុសចូលគ្រប់គណនីដោយស្វ័យប្រវត្តិ។</p>
-
-    <label for="url">លីងអត្ថបទ (Article URL)</label>
-    <input type="url" id="url" placeholder="https://smarttech.theblendhub.com/366..." required />
-
-    <label for="title">ចំណងជើងអង់គ្លេស (Catchy English Title)</label>
-    <input type="text" id="title" placeholder="e.g., 10 FREE AI tools for students..." required />
-
-    <label for="tags">Hashtags</label>
-    <input type="text" id="tags" value="#AITools #TechTips #SmartTech" />
-
-    <button id="sendBtn" onclick="autoShare()">ចែកចាយទៅគ្រប់បណ្តាញសង្គម Auto (1-Click)</button>
-    <div id="statusBox" class="status"></div>
-  </div>
-
-  <script>
-    // យកលីង IFTTT Webhook របស់អ្នកមកដាក់ជំនួសអក្សរខាងក្រោមនេះ តែម្តងគត់៖
-    const IFTTT_WEBHOOK_URL = "PUT_YOUR_IFTTT_WEBHOOK_URL_HERE";
-
-    async function autoShare() {
-      const url = document.getElementById('url').value.trim();
-      const title = document.getElementById('title').value.trim();
-      const tags = document.getElementById('tags').value.trim();
-      const btn = document.getElementById('sendBtn');
-      const statusBox = document.getElementById('statusBox');
-
-      if (IFTTT_WEBHOOK_URL.includes("PUT_YOUR")) {
-        alert("សូមដាក់លីង IFTTT Webhook ក្នុងកូដ HTML ជាមុនសិន!");
-        return;
-      }
-      if (!url || !title) {
-        alert("សូមបញ្ចូលលីងអត្ថបទ និងចំណងជើង!");
-        return;
-      }
-
-      btn.disabled = true;
-      btn.innerText = "កំពុងចែកចាយដោយស្វ័យប្រវត្តិ...";
-      statusBox.style.display = "block";
-      statusBox.style.color = "#93c5fd";
-      statusBox.innerHTML = "កំពុងបញ្ជូនទៅកាន់ X, Facebook Page និងបណ្តាញផ្សេងទៀត...";
-
-      try {
-        await fetch(IFTTT_WEBHOOK_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            value1: url,
-            value2: `${title} ${tags}`,
-            value3: title
-          })
-        });
-
-        statusBox.style.color = "#34d399";
-        statusBox.innerHTML = "<strong>ជោគជ័យ!</strong> អត្ថបទត្រូវបានបញ្ជូនទៅផុសដោយស្វ័យប្រវត្តិរួចរាល់ហើយ។";
-        document.getElementById('url').value = "";
-        document.getElementById('title').value = "";
-      } catch (err) {
-        statusBox.style.color = "#f87171";
-        statusBox.innerHTML = "<strong>បរាជ័យ៖</strong> " + err.message;
-      } finally {
-        btn.disabled = false;
-        btn.innerText = "ចែកចាយទៅគ្រប់បណ្តាញសង្គម Auto (1-Click)";
-      }
-    }
-  </script>
-</body>
-</html>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo">G</div><div><h1>Global Traffic Distributor</h1><p class="sub">Campaign builder · international audience · link analytics</p></div></div>
+ <span class="status">● Local dashboard ready</span>
+</header>
+<main class="grid">
+<section class="card span8">
+ <h2>01 · Campaign setup</h2>
+ <div class="field"><label for="site">Website URL</label><input id="site" type="url" placeholder="https://yourwebsite.com" value="https://"></div>
+ <div class="field"><label for="campaign">Campaign name</label><input id="campaign" value="Yield Studio — Launch Campaign" maxlength="70"></div>
+ <div class="field"><label>Target countries</label><div class="checks" id="countries">
+  <label class="check"><input type="checkbox" value="USA" checked> 🇺🇸 USA</label>
+  <label class="check"><input type="checkbox" value="United Kingdom" checked> 🇬🇧 United Kingdom</label>
+  <label class="check"><input type="checkbox" value="Australia" checked> 🇦🇺 Australia</label>
+  <label class="check"><input type="checkbox" value="Canada" checked> 🇨🇦 Canada</label>
+  <label class="check"><input type="checkbox" value="France" checked> 🇫🇷 France</label>
+  <label class="check"><input type="checkbox" value="Japan" checked> 🇯🇵 Japan</label>
+  <label class="check"><input type="checkbox" value="Germany" checked> 🇩🇪 Germany</label>
+ </div></div>
+ <div class="field"><label>Marketing channels</label><div class="checks" id="channels">
+  <label class="check"><input type="checkbox" value="google" checked> Google SEO</label>
+  <label class="check"><input type="checkbox" value="pinterest" checked> Pinterest</label>
+  <label class="check"><input type="checkbox" value="reddit" checked> Reddit</label>
+  <label class="check"><input type="checkbox" value="facebook" checked> Facebook</label>
+ </div></div>
+ <div class="actions"><button class="btn" id="generate">Generate campaign links</button><button class="btn secondary" id="reset">Reset</button></div>
+ <p class="hint">Creates tagged URLs (UTM) for tracking. It does not automatically publish posts or buy ads.</p>
+</section>
+<section class="card span4">
+ <h2>02 · Traffic overview</h2>
+ <div class="stats">
+  <div class="stat"><b id="visitors">0</b><span>Visitors (manual)</span></div>
+  <div class="stat"><b id="clicks">0</b><span>Clicks (manual)</span></div>
+  <div class="stat"><b id="campaigns">0</b><span>Links created</span></div>
+ </div>
+ <div class="field" style="margin-top:16px"><label for="manualVisitors">Update visitor count</label><input id="manualVisitors" type="number" min="0" step="1" placeholder="e.g. 120"></div>
+ <div class="field"><label for="manualClicks">Update click count</label><input id="manualClicks" type="number" min="0" step="1" placeholder="e.g. 180"></div>
+ <button class="btn secondary" id="saveStats">Save counts</button>
+ <p class="hint">For automatic analytics, connect GA4 or another analytics service to your website.</p>
+</section>
+<section class="card span12">
+ <h2>03 · Generated distribution links</h2>
+ <p class="hint">Use each link only in a relevant, permitted post or campaign. Follow each platform's rules; do not spam communities.</p>
+ <div class="links" id="output"><p class="muted">Enter a complete website URL and select channels, then generate links.</p></div>
+</section>
+<section class="card span12">
+ <h2>04 · Country targeting plan</h2>
+ <p class="hint">Country selection is a planning label, not geotargeting by itself. Actual country targeting is available through eligible ad platforms or localized content/SEO.</p>
+ <div class="bar"><i id="countryBar"></i></div>
+ <p class="hint" id="countrySummary">7 countries selected</p>
+</section>
+<section class="card span12">
+ <h2>05 · Launch checklist</h2>
+ <div class="checks">
+  <label class="check"><input type="checkbox"> Website works on mobile</label>
+  <label class="check"><input type="checkbox"> Google Search Console verified</label>
+  <label class="check"><input type="checkbox"> Analytics installed with consent where required</label>
+  <label class="check"><input type="checkbox"> Useful, original page for each topic</label>
+  <label class="check"><input type="checkbox"> Social posts follow community rules</label>
+  <label class="check"><input type="checkbox"> Privacy and cookie notices reviewed</label>
+ </div>
+ <div class="notice">Important: this app creates campaign links and helps organize promotion. It cannot guarantee visitors, rankings, or foreign traffic. Never use bots, click exchanges, fake visits, or unsolicited bulk messages.</div>
+</section>
+</main>
+<footer>Global Traffic Distributor · Starter Web App · Your campaign data stays in this browser unless you connect an analytics provider.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const getChecked=id=>[...$(id).querySelectorAll('input:checked')].map(x=>x.value);
+function validUrl(){try{const u=new URL($('site').value.trim());return ['http:','https:'].includes(u.protocol)&&u.hostname.includes('.')}catch{return false}}
+function build(){
+ if(!validUrl()){alert('Please enter a complete website URL, for example https://yourwebsite.com');$('site').focus();return}
+ const channels=getChecked('channels'), countries=getChecked('countries');
+ if(!channels.length||!countries.length){alert('Select at least one country and one channel.');return}
+ const base=$('site').value.trim(), campaign=$('campaign').value.trim()||'global-campaign';
+ const slug=campaign.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'global-campaign';
+ const names={google:'Google SEO',pinterest:'Pinterest',reddit:'Reddit',facebook:'Facebook'};
+ const host=new URL(base).hostname;
+ $('output').innerHTML='';
+ channels.forEach(ch=>{
+  const u=new URL(base);u.searchParams.set('utm_source',ch);u.searchParams.set('utm_medium',ch==='google'?'organic':'social');u.searchParams.set('utm_campaign',slug);u.searchParams.set('utm_content',countries.map(c=>c.toLowerCase().replaceAll(' ','-')).join('_'));
+  const row=document.createElement('div');row.className='linkrow';
+  const info=document.createElement('div');const strong=document.createElement('strong');strong.textContent=names[ch];const code=document.createElement('code');code.textContent=u.toString();info.append(strong,code);
+  const copy=document.createElement('button');copy.className='btn small';copy.textContent='Copy link';copy.onclick=async()=>{try{await navigator.clipboard.writeText(u.toString());copy.textContent='Copied!'}catch{prompt('Copy this URL:',u.toString())}};
+  row.append(info,copy);$('output').append(row);
+ });
+ $('campaigns').textContent=channels.length;
+ $('countryBar').style.width=(countries.length/7*100)+'%';
+ $('countrySummary').textContent=countries.length+' of 7 countries selected · '+countries.join(', ');
+ const data={site:base,campaign,countries,channels,created:new Date().toISOString()};
+ localStorage.setItem('gtd_campaign',JSON.stringify(data));
+}
+$('generate').addEventListener('click',build);
+$('reset').addEventListener('click',()=>{if(confirm('Reset campaign setup?')){localStorage.removeItem('gtd_campaign');$('site').value='https://';$('campaign').value='Yield Studio — Launch Campaign';$('output').innerHTML='<p class="muted">Enter a complete website URL and select channels, then generate links.</p>';$('campaigns').textContent='0'}});
+$('saveStats').addEventListener('click',()=>{const v=Math.max(0,Number($('manualVisitors').value)||0),c=Math.max(0,Number($('manualClicks').value)||0);localStorage.setItem('gtd_stats',JSON.stringify({v,c}));$('visitors').textContent=v.toLocaleString();$('clicks').textContent=c.toLocaleString()});
+const saved=JSON.parse(localStorage.getItem('gtd_stats')||'null');if(saved){$('visitors').textContent=saved.v.toLocaleString();$('clicks').textContent=saved.c.toLocaleString();$('manualVisitors').value=saved.v;$('manualClicks').value=saved.c}
+const old=JSON.parse(localStorage.getItem('gtd_campaign')||'null');if(old){$('site').value=old.site;$('campaign').value=old.campaign;for(const c of $('countries').querySelectorAll('input'))c.checked=old.countries.includes(c.value);for(const c of $('channels').querySelectorAll('input'))c.checked=old.channels.includes(c.value);build()}
+</script>
+</body></html>
