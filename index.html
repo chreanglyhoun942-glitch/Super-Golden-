@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>1-Click Auto Social Broadcaster</title>
+  <title>US/UK/EU Direct Traffic Pusher</title>
   <style>
     :root {
       --bg: #0b0f19;
@@ -30,16 +30,8 @@
       border-radius: 14px;
       padding: 20px;
     }
-    h1 {
-      font-size: 1.25rem;
-      margin: 0 0 6px;
-      color: #34d399;
-    }
-    p.desc {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin: 0 0 18px;
-    }
+    h1 { font-size: 1.25rem; margin: 0 0 6px; color: #34d399; }
+    p.desc { font-size: 0.85rem; color: var(--muted); margin: 0 0 18px; }
     label {
       display: block;
       font-size: 0.82rem;
@@ -47,158 +39,137 @@
       margin-bottom: 5px;
       color: #cbd5e1;
     }
-    input, select {
+    input {
       width: 100%;
       background: var(--input);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 11px;
-      border-radius: 8px;
-      font-size: 0.92rem;
-      margin-bottom: 14px;
-    }
-    input:focus {
-      outline: none;
-      border-color: var(--primary);
-    }
-    button {
-      width: 100%;
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: #fff;
-      border: none;
-      padding: 14px;
-      border-radius: 10px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    button:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-    .status {
-      margin-top: 14px;
       padding: 12px;
       border-radius: 8px;
-      font-size: 0.85rem;
-      display: none;
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+    input:focus { outline: none; border-color: var(--primary); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 14px 10px;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.1s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .b-x { background: #000000; border: 1px solid #475569; }
+    .b-fb { background: #1877f2; }
+    .b-rd { background: #ff4500; }
+    .b-li { background: #0a66c2; }
+    .b-fl { background: #e12828; }
+    .b-tg { background: #0088cc; }
+    .b-ping { background: #10b981; grid-column: span 2; }
+    .note {
+      margin-top: 14px;
+      font-size: 0.8rem;
+      color: #93c5fd;
       background: #0f172a;
-      border: 1px solid var(--border);
-    }
-    .channels {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 16px;
-    }
-    .tag {
-      background: rgba(52, 211, 153, 0.12);
-      color: #34d399;
-      border: 1px solid rgba(52, 211, 153, 0.3);
-      padding: 4px 10px;
-      border-radius: 99px;
-      font-size: 0.75rem;
-      font-weight: 600;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px dashed #334155;
+      display: none;
     }
   </style>
 </head>
 <body>
   <div class="box">
-    <h1>1-Click Auto Social Broadcaster</h1>
-    <p class="desc">Enter your link & title once. The tool automatically posts to all connected US/UK/EU accounts in the background.</p>
+    <h1>US / UK / EU Direct Traffic Pusher</h1>
+    <p class="desc">No Webhook needed. Enter your link & title, then tap any platform to publish immediately.</p>
 
-    <div class="channels">
-      <span class="tag">X (Twitter)</span>
-      <span class="tag">Facebook Page</span>
-      <span class="tag">Reddit</span>
-      <span class="tag">Pinterest</span>
-      <span class="tag">LinkedIn</span>
-      <span class="tag">Telegram</span>
+    <label for="url">1. Article URL (លីងអត្ថបទ)</label>
+    <input type="url" id="url" placeholder="https://smarttech.theblendhub.com/366..." required />
+
+    <label for="title">2. Catchy English Title (ចំណងជើង)</label>
+    <input type="text" id="title" placeholder="e.g., 10 FREE AI tools for students..." required />
+
+    <label for="tags">3. Hashtags</label>
+    <input type="text" id="tags" value="#AITools #TechTips #SmartTech #Productivity" />
+
+    <label>4. Tap to Publish (ចុចប៊ូតុងណាមួយដើម្បីផុសភ្លាមៗ)</label>
+    <div class="grid">
+      <button class="btn b-x" onclick="share('x')">X (Twitter)</button>
+      <button class="btn b-fb" onclick="share('fb')">Facebook Page</button>
+      <button class="btn b-rd" onclick="share('rd')">Reddit (US/UK)</button>
+      <button class="btn b-li" onclick="share('li')">LinkedIn</button>
+      <button class="btn b-fl" onclick="share('fl')">Flipboard</button>
+      <button class="btn b-tg" onclick="share('tg')">Telegram</button>
+      <button class="btn b-ping" onclick="pingSearch()">Ping Google & Bing (US/UK Search)</button>
     </div>
 
-    <label for="webhook">Make.com / IFTTT Webhook URL (Saved automatically)</label>
-    <input type="url" id="webhook" placeholder="https://hook.us1.make.com/xxxxxxxxxxxx" />
-
-    <label for="url">Article URL (លីងអត្ថបទ)</label>
-    <input type="url" id="url" placeholder="https://smarttech.theblendhub.com/your-post" required />
-
-    <label for="title">Catchy English Title (ចំណងជើង)</label>
-    <input type="text" id="title" placeholder="e.g., 7 Hidden iPhone Settings Draining Your Battery" required />
-
-    <label for="image">Thumbnail Image URL (Optional - for Pinterest)</label>
-    <input type="url" id="image" placeholder="https://smarttech.theblendhub.com/thumb.jpg" />
-
-    <label for="tags">Hashtags</label>
-    <input type="text" id="tags" value="#TechTips #CyberSecurity #SmartTech #AITools" />
-
-    <button id="sendBtn" onclick="broadcastAll()">Auto-Publish to All Networks (1-Click)</button>
-
-    <div id="statusBox" class="status"></div>
+    <div id="noteBox" class="note"></div>
   </div>
 
   <script>
-    // Load saved webhook URL
-    const webhookInput = document.getElementById('webhook');
-    webhookInput.value = localStorage.getItem('saved_webhook_url') || '';
-    webhookInput.addEventListener('change', () => {
-      localStorage.setItem('saved_webhook_url', webhookInput.value.trim());
-    });
-
-    async function broadcastAll() {
-      const webhook = webhookInput.value.trim();
-      const url = document.getElementById('url').value.trim();
+    function getParams() {
+      const rawUrl = document.getElementById('url').value.trim();
       const title = document.getElementById('title').value.trim();
-      const image = document.getElementById('image').value.trim();
       const tags = document.getElementById('tags').value.trim();
-      const btn = document.getElementById('sendBtn');
-      const statusBox = document.getElementById('statusBox');
 
-      if (!webhook) {
-        alert('សូមបញ្ចូល Webhook URL ពី Make.com ឬ IFTTT ជាមុនសិន!');
-        return;
+      if (!rawUrl || !title) {
+        alert('សូមបញ្ចូលលីងអត្ថបទ និងចំណងជើងជាមុនសិន!');
+        return null;
       }
-      if (!url || !title) {
-        alert('សូមបញ្ចូលលីងអត្ថបទ និងចំណងជើង!');
-        return;
-      }
-
-      btn.disabled = true;
-      btn.innerText = 'Broadcasting to US/UK/EU Networks...';
-      statusBox.style.display = 'block';
-      statusBox.style.color = '#93c5fd';
-      statusBox.innerHTML = 'Sending data to automation pipeline...';
-
-      const payload = {
-        title: title,
-        url: url,
-        image: image,
-        tags: tags,
-        full_post: `${title}\n\nRead more: ${url}\n\n${tags}`,
-        timestamp: new Date().toISOString()
-      };
-
       try {
-        const res = await fetch(webhook, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-
-        if (res.ok) {
-          statusBox.style.color = '#34d399';
-          statusBox.innerHTML = `<strong>Success!</strong> Your article has been automatically dispatched to all connected social media networks.`;
-          document.getElementById('url').value = '';
-          document.getElementById('title').value = '';
-        } else {
-          throw new Error('Server returned ' + res.status);
-        }
-      } catch (err) {
-        statusBox.style.color = '#f87171';
-        statusBox.innerHTML = `<strong>Error:</strong> Could not reach Webhook (${err.message}). Check your Webhook URL.`;
-      } finally {
-        btn.disabled = false;
-        btn.innerText = 'Auto-Publish to All Networks (1-Click)';
+        new URL(rawUrl);
+        return { rawUrl, title, tags };
+      } catch (e) {
+        alert('លីងមិនត្រឹមត្រូវទេ! ត្រូវមាន https:// នៅខាងមុខ។');
+        return null;
       }
+    }
+
+    function share(platform) {
+      const data = getParams();
+      if (!data) return;
+
+      const u = new URL(data.rawUrl);
+      u.searchParams.set('utm_source', platform);
+      u.searchParams.set('utm_medium', 'direct_push');
+
+      const finalUrl = encodeURIComponent(u.toString());
+      const text = encodeURIComponent(`${data.title} ${data.tags}`);
+      const titleOnly = encodeURIComponent(data.title);
+
+      // Auto-copy caption just in case Facebook requires pasting text
+      navigator.clipboard.writeText(`${data.title}\n\n${data.tags}`);
+
+      let link = '';
+      if (platform === 'x') link = `https://twitter.com/intent/tweet?text=${text}&url=${finalUrl}`;
+      if (platform === 'fb') link = `https://www.facebook.com/sharer/sharer.php?u=${finalUrl}`;
+      if (platform === 'rd') link = `https://www.reddit.com/submit?url=${finalUrl}&title=${titleOnly}`;
+      if (platform === 'li') link = `https://www.linkedin.com/sharing/share-offsite/?url=${finalUrl}`;
+      if (platform === 'fl') link = `https://share.flipboard.com/bookmarklet/popout?v=2&title=${titleOnly}&url=${finalUrl}`;
+      if (platform === 'tg') link = `https://t.me/share/url?url=${finalUrl}&text=${titleOnly}`;
+
+      window.open(link, '_blank', 'noopener,noreferrer');
+    }
+
+    function pingSearch() {
+      const data = getParams();
+      if (!data) return;
+      const origin = new URL(data.rawUrl).origin;
+      fetch(`https://www.google.com/ping?sitemap=${encodeURIComponent(origin + '/sitemap.xml')}`, { mode: 'no-cors' });
+      fetch(`https://www.bing.com/ping?sitemap=${encodeURIComponent(origin + '/sitemap.xml')}`, { mode: 'no-cors' });
+
+      const box = document.getElementById('noteBox');
+      box.style.display = 'block';
+      box.innerHTML = `<strong>Ping Sent!</strong> Google & Bing have been notified to index your new page.`;
     }
   </script>
 </body>
