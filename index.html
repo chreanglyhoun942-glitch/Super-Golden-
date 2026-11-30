@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>US/UK/EU Direct Traffic Pusher</title>
+  <title>1-Click Auto Social Broadcaster</title>
   <style>
     :root {
       --bg: #0b0f19;
@@ -23,20 +23,20 @@
       padding: 16px;
     }
     .box {
-      max-width: 580px;
+      max-width: 540px;
       margin: 0 auto;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 20px;
+      padding: 22px;
     }
-    h1 { font-size: 1.25rem; margin: 0 0 6px; color: #34d399; }
+    h1 { font-size: 1.3rem; margin: 0 0 6px; color: #34d399; }
     p.desc { font-size: 0.85rem; color: var(--muted); margin: 0 0 18px; }
     label {
       display: block;
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       font-weight: 600;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
       color: #cbd5e1;
     }
     input {
@@ -45,131 +45,101 @@
       border: 1px solid var(--border);
       color: var(--text);
       padding: 12px;
-      border-radius: 8px;
+      border-radius: 9px;
       font-size: 0.95rem;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
     input:focus { outline: none; border-color: var(--primary); }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-top: 8px;
-    }
-    .btn {
-      border: none;
-      border-radius: 10px;
-      padding: 14px 10px;
+    button {
+      width: 100%;
+      background: linear-gradient(135deg, #10b981, #059669);
       color: #fff;
+      border: none;
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 1.05rem;
       font-weight: 700;
-      font-size: 0.9rem;
       cursor: pointer;
-      text-align: center;
-      transition: transform 0.1s;
     }
-    .btn:active { transform: scale(0.97); }
-    .b-x { background: #000000; border: 1px solid #475569; }
-    .b-fb { background: #1877f2; }
-    .b-rd { background: #ff4500; }
-    .b-li { background: #0a66c2; }
-    .b-fl { background: #e12828; }
-    .b-tg { background: #0088cc; }
-    .b-ping { background: #10b981; grid-column: span 2; }
-    .note {
-      margin-top: 14px;
-      font-size: 0.8rem;
-      color: #93c5fd;
-      background: #0f172a;
-      padding: 10px;
+    button:disabled { opacity: 0.6; }
+    .status {
+      margin-top: 16px;
+      padding: 12px;
       border-radius: 8px;
-      border: 1px dashed #334155;
+      font-size: 0.88rem;
       display: none;
+      background: #0f172a;
+      border: 1px solid var(--border);
     }
   </style>
 </head>
 <body>
   <div class="box">
-    <h1>US / UK / EU Direct Traffic Pusher</h1>
-    <p class="desc">No Webhook needed. Enter your link & title, then tap any platform to publish immediately.</p>
+    <h1>Auto Traffic Broadcaster</h1>
+    <p class="desc">ដាក់លីង និងចំណងជើង រួចចុច ១ ឃ្លីក វានឹងផុសចូលគ្រប់គណនីដោយស្វ័យប្រវត្តិ។</p>
 
-    <label for="url">1. Article URL (លីងអត្ថបទ)</label>
+    <label for="url">លីងអត្ថបទ (Article URL)</label>
     <input type="url" id="url" placeholder="https://smarttech.theblendhub.com/366..." required />
 
-    <label for="title">2. Catchy English Title (ចំណងជើង)</label>
+    <label for="title">ចំណងជើងអង់គ្លេស (Catchy English Title)</label>
     <input type="text" id="title" placeholder="e.g., 10 FREE AI tools for students..." required />
 
-    <label for="tags">3. Hashtags</label>
-    <input type="text" id="tags" value="#AITools #TechTips #SmartTech #Productivity" />
+    <label for="tags">Hashtags</label>
+    <input type="text" id="tags" value="#AITools #TechTips #SmartTech" />
 
-    <label>4. Tap to Publish (ចុចប៊ូតុងណាមួយដើម្បីផុសភ្លាមៗ)</label>
-    <div class="grid">
-      <button class="btn b-x" onclick="share('x')">X (Twitter)</button>
-      <button class="btn b-fb" onclick="share('fb')">Facebook Page</button>
-      <button class="btn b-rd" onclick="share('rd')">Reddit (US/UK)</button>
-      <button class="btn b-li" onclick="share('li')">LinkedIn</button>
-      <button class="btn b-fl" onclick="share('fl')">Flipboard</button>
-      <button class="btn b-tg" onclick="share('tg')">Telegram</button>
-      <button class="btn b-ping" onclick="pingSearch()">Ping Google & Bing (US/UK Search)</button>
-    </div>
-
-    <div id="noteBox" class="note"></div>
+    <button id="sendBtn" onclick="autoShare()">ចែកចាយទៅគ្រប់បណ្តាញសង្គម Auto (1-Click)</button>
+    <div id="statusBox" class="status"></div>
   </div>
 
   <script>
-    function getParams() {
-      const rawUrl = document.getElementById('url').value.trim();
+    // យកលីង IFTTT Webhook របស់អ្នកមកដាក់ជំនួសអក្សរខាងក្រោមនេះ តែម្តងគត់៖
+    const IFTTT_WEBHOOK_URL = "PUT_YOUR_IFTTT_WEBHOOK_URL_HERE";
+
+    async function autoShare() {
+      const url = document.getElementById('url').value.trim();
       const title = document.getElementById('title').value.trim();
       const tags = document.getElementById('tags').value.trim();
+      const btn = document.getElementById('sendBtn');
+      const statusBox = document.getElementById('statusBox');
 
-      if (!rawUrl || !title) {
-        alert('សូមបញ្ចូលលីងអត្ថបទ និងចំណងជើងជាមុនសិន!');
-        return null;
+      if (IFTTT_WEBHOOK_URL.includes("PUT_YOUR")) {
+        alert("សូមដាក់លីង IFTTT Webhook ក្នុងកូដ HTML ជាមុនសិន!");
+        return;
       }
+      if (!url || !title) {
+        alert("សូមបញ្ចូលលីងអត្ថបទ និងចំណងជើង!");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerText = "កំពុងចែកចាយដោយស្វ័យប្រវត្តិ...";
+      statusBox.style.display = "block";
+      statusBox.style.color = "#93c5fd";
+      statusBox.innerHTML = "កំពុងបញ្ជូនទៅកាន់ X, Facebook Page និងបណ្តាញផ្សេងទៀត...";
+
       try {
-        new URL(rawUrl);
-        return { rawUrl, title, tags };
-      } catch (e) {
-        alert('លីងមិនត្រឹមត្រូវទេ! ត្រូវមាន https:// នៅខាងមុខ។');
-        return null;
+        await fetch(IFTTT_WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            value1: url,
+            value2: `${title} ${tags}`,
+            value3: title
+          })
+        });
+
+        statusBox.style.color = "#34d399";
+        statusBox.innerHTML = "<strong>ជោគជ័យ!</strong> អត្ថបទត្រូវបានបញ្ជូនទៅផុសដោយស្វ័យប្រវត្តិរួចរាល់ហើយ។";
+        document.getElementById('url').value = "";
+        document.getElementById('title').value = "";
+      } catch (err) {
+        statusBox.style.color = "#f87171";
+        statusBox.innerHTML = "<strong>បរាជ័យ៖</strong> " + err.message;
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "ចែកចាយទៅគ្រប់បណ្តាញសង្គម Auto (1-Click)";
       }
-    }
-
-    function share(platform) {
-      const data = getParams();
-      if (!data) return;
-
-      const u = new URL(data.rawUrl);
-      u.searchParams.set('utm_source', platform);
-      u.searchParams.set('utm_medium', 'direct_push');
-
-      const finalUrl = encodeURIComponent(u.toString());
-      const text = encodeURIComponent(`${data.title} ${data.tags}`);
-      const titleOnly = encodeURIComponent(data.title);
-
-      // Auto-copy caption just in case Facebook requires pasting text
-      navigator.clipboard.writeText(`${data.title}\n\n${data.tags}`);
-
-      let link = '';
-      if (platform === 'x') link = `https://twitter.com/intent/tweet?text=${text}&url=${finalUrl}`;
-      if (platform === 'fb') link = `https://www.facebook.com/sharer/sharer.php?u=${finalUrl}`;
-      if (platform === 'rd') link = `https://www.reddit.com/submit?url=${finalUrl}&title=${titleOnly}`;
-      if (platform === 'li') link = `https://www.linkedin.com/sharing/share-offsite/?url=${finalUrl}`;
-      if (platform === 'fl') link = `https://share.flipboard.com/bookmarklet/popout?v=2&title=${titleOnly}&url=${finalUrl}`;
-      if (platform === 'tg') link = `https://t.me/share/url?url=${finalUrl}&text=${titleOnly}`;
-
-      window.open(link, '_blank', 'noopener,noreferrer');
-    }
-
-    function pingSearch() {
-      const data = getParams();
-      if (!data) return;
-      const origin = new URL(data.rawUrl).origin;
-      fetch(`https://www.google.com/ping?sitemap=${encodeURIComponent(origin + '/sitemap.xml')}`, { mode: 'no-cors' });
-      fetch(`https://www.bing.com/ping?sitemap=${encodeURIComponent(origin + '/sitemap.xml')}`, { mode: 'no-cors' });
-
-      const box = document.getElementById('noteBox');
-      box.style.display = 'block';
-      box.innerHTML = `<strong>Ping Sent!</strong> Google & Bing have been notified to index your new page.`;
     }
   </script>
 </body>
